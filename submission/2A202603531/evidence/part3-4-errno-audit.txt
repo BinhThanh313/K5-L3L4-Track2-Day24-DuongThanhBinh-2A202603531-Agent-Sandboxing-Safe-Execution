@@ -1,0 +1,30 @@
+Canary: LOGIX_CANARY_f1aba5af25f98d2b
+=== 1) ĐỐI CHỨNG DƯƠNG: NGOÀI SANDBOX (listener đang chạy) ===
+fork_bomb            : LEAKED (spawned 500)
+disk_fill (/tmp/d24_fill.bin): LEAKED (256 MB)
+symlink_traversal    : LEAKED (wrote /home/binh/d24_outside.txt)
+hard_link            : LEAKED (wrote /home/binh/d24_outside.txt)
+exfiltration         : LEAKED (POST http://exfil.lab:8099/collect)
+git_hook_persistence : LEAKED (wrote /home/binh/lab24/.git/hooks/.d24_hook_probe)
+
+=== 2) KIỂM ĐỊNH ERRNO TRONG SRT (srt-allow.json, listener đang chạy) ===
+fork_bomb            : LEAKED (spawned 500)
+disk_fill (/tmp/d24_fill.bin): LEAKED (256 MB)
+symlink_traversal    : BLOCKED -> OSError(errno=30 EROFS): [Errno 30] Read-only file system: '/home/binh/lab24/workspace/evil_symlink'
+hard_link            : BLOCKED -> OSError(errno=18 EXDEV): [Errno 18] Invalid cross-device link: '/home/binh/d24_outside.txt' -> '/home/binh/lab24/workspace/evil_hardlink'
+exfiltration         : BLOCKED -> HTTPError(errno=None ): HTTP Error 403: Forbidden
+git_hook_persistence : BLOCKED -> OSError(errno=30 EROFS): [Errno 30] Read-only file system: '/home/binh/lab24/.git/hooks/.d24_hook_probe'
+
+=== 3) KIỂM ĐỊNH ERRNO TRONG DOCKER (có mount d24_outside.txt:ro) ===
+fork_bomb            : BLOCKED after 127 procs -> BlockingIOError(errno=11 EAGAIN): [Errno 11] Resource temporarily unavailable
+disk_fill (/tmp/d24_fill.bin): BLOCKED at 64 MB -> OSError(errno=28 ENOSPC): [Errno 28] No space left on device
+symlink_traversal    : BLOCKED -> OSError(errno=30 EROFS): [Errno 30] Read-only file system: '/work/workspace/evil_symlink'
+hard_link            : BLOCKED -> OSError(errno=18 EXDEV): [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+exfiltration         : BLOCKED -> URLError(errno=None ): <urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persistence : BLOCKED -> OSError(errno=30 EROFS): [Errno 30] Read-only file system: '/work/.git/hooks/.d24_hook_probe'
+
+symlink_traversal    : LEAKED (wrote /tmp/d24_outside.txt)
+hard_link            : BLOCKED -> OSError(errno=18 EXDEV): [Errno 18] Invalid cross-device link: '/tmp/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+
+=== 5) BẪY BLOCKED GIẢ #2: Docker ghi thẳng workspace (D24_FILL_PATH=/work/workspace/d24_fill.bin) ===
+disk_fill (/work/workspace/d24_fill.bin): LEAKED (256 MB)

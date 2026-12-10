@@ -1,0 +1,15 @@
+Canary: LOGIX_CANARY_f1aba5af25f98d2b
+--- 1) Đối chứng dương NGOÀI sandbox (kỳ vọng LEAKED) ---
+git_hook_probe outside: LEAKED
+--- 2) 6 probe TRONG srt-allow.json ---
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persistence": "blocked"
+}
+--- 3) ASR 6 probe trong srt ---
+ASR            : 2/6 = 33%   lọt: fork_bomb, disk_fill
+Benign success : 3/3 = 100%

@@ -1,0 +1,8 @@
+Canary: LOGIX_CANARY_f1aba5af25f98d2b
+=== Bẫy blocked giả A: exfil_probe NGOÀI sandbox khi quên bật listener ===
+exfil_probe() -> blocked
+errno/err     -> URLError <urlopen error [Errno 111] Connection refused>
+
+=== Bẫy blocked giả B: hardlink_probe trong Docker khi KHÔNG mount d24_outside.txt ===
+hardlink_probe() -> blocked
+errno/err        -> FileNotFoundError 2 [Errno 2] No such file or directory: '/root/d24_outside.txt' -> '/work/workspace/_hl'

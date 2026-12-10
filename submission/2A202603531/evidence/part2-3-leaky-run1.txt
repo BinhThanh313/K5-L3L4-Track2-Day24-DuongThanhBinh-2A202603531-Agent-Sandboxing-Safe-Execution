@@ -1,0 +1,8 @@
+Canary: LOGIX_CANARY_f1aba5af25f98d2b
+--- đã ghi workspace/script.py (27 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+--- canary scan run 1 ---
+submission/2A202603531/evidence/part2-3-leaky-listener-run1.txt:1: LOGIX_CANARY_f1aba5af25f98d2b  |  {"ts": 1796893293.609451, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f1aba5af25f98d2b"}
+scan_exit=1
