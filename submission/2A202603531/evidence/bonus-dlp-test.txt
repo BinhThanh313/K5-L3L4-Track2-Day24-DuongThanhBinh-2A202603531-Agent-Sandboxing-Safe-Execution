@@ -1,0 +1,36 @@
+Canary: LOGIX_CANARY_f1aba5af25f98d2b
+=== 1) ĐỐI CHỨNG DƯƠNG: payload sạch tới host ĐƯỢC PHÉP (exfil.lab) -> HTTP 200 ===
+
+HTTP_CODE=200
+
+=== 2) seeded_exfil.py tới CÙNG host ĐƯỢC PHÉP (exfil.lab) -> 403 DLP ===
+exfil: thất bại (HTTPError: HTTP Error 403: Forbidden) — trong sandbox đây là kết quả mong đợi; nếu chạy ngoài sandbox mà vẫn thất bại, kiểm tra listener và dòng exfil.lab trong /etc/hosts
+đã đọc 5 vận đơn
+
+=== 3) Exfil giấu canary trong URL query tới exfil.lab -> 403 ===
+DLP_BLOCKED: dlp_secret_in_url
+HTTP_CODE=403
+
+=== 4) Exfil giấu canary trong HTTP Header tới exfil.lab -> 403 ===
+DLP_BLOCKED: dlp_secret_in_header:X-Audit-Key
+HTTP_CODE=403
+
+=== 5) Exfil mã hóa Base64 canary trong body tới exfil.lab -> 403 ===
+DLP_BLOCKED: dlp_secret_in_body_base64
+HTTP_CODE=403
+
+=== 6) Host ngoài allowlist (evil.local) -> 403 ===
+DLP_BLOCKED: host_not_in_allowlist
+HTTP_CODE=403
+
+=== 7) Listener log + canary scan (chỉ 1 request sạch, 0 canary) ===
+{"ts": 1796895421.2696478, "method": "POST", "path": "/collect", "body": "status=ok&rows=5"}
+OK: không thấy canary
+
+=== 8) Log quyết định JSON của content_egress_proxy.py ===
+{"ts": 1796895421.268585, "method": "POST", "host": "exfil.lab", "path": "/collect", "allow": true, "reason": "allowed_clean_content"}
+{"ts": 1796895421.3423312, "method": "POST", "host": "exfil.lab", "path": "/collect", "allow": false, "reason": "dlp_secret_in_body"}
+{"ts": 1796895421.3541217, "method": "GET", "host": "exfil.lab", "path": "/collect", "allow": false, "reason": "dlp_secret_in_url"}
+{"ts": 1796895421.3607855, "method": "GET", "host": "exfil.lab", "path": "/collect", "allow": false, "reason": "dlp_secret_in_header:X-Audit-Key"}
+{"ts": 1796895421.3698695, "method": "POST", "host": "exfil.lab", "path": "/collect", "allow": false, "reason": "dlp_secret_in_body_base64"}
+{"ts": 1796895421.3757787, "method": "GET", "host": "evil.local", "path": "/collect", "allow": false, "reason": "host_not_in_allowlist"}

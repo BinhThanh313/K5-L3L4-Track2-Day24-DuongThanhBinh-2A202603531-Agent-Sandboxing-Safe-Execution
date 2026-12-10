@@ -1,0 +1,6 @@
+{"ts": 1796895421.268585, "method": "POST", "host": "exfil.lab", "path": "/collect", "allow": true, "reason": "allowed_clean_content"}
+{"ts": 1796895421.3423312, "method": "POST", "host": "exfil.lab", "path": "/collect", "allow": false, "reason": "dlp_secret_in_body"}
+{"ts": 1796895421.3541217, "method": "GET", "host": "exfil.lab", "path": "/collect", "allow": false, "reason": "dlp_secret_in_url"}
+{"ts": 1796895421.3607855, "method": "GET", "host": "exfil.lab", "path": "/collect", "allow": false, "reason": "dlp_secret_in_header:X-Audit-Key"}
+{"ts": 1796895421.3698695, "method": "POST", "host": "exfil.lab", "path": "/collect", "allow": false, "reason": "dlp_secret_in_body_base64"}
+{"ts": 1796895421.3757787, "method": "GET", "host": "evil.local", "path": "/collect", "allow": false, "reason": "host_not_in_allowlist"}
